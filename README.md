@@ -1,62 +1,78 @@
 # Multi-Omics Cancer Classification
 
-This project trains a late-fusion neural network on:
-- RNA expression
+A machine learning research project exploring cancer classification
+using multi-omics data, including RNA expression, DNA methylation,
+and copy number variation (CNV).
+
+This project uses a late-fusion neural network to combine biological
+data modalities and evaluate their performance in cancer classification.
+
+## Research Overview
+
+Cancer classification using multiple molecular data sources can
+provide insight into how different biological features contribute
+to predictive performance.
+
+The project explores:
+- RNA gene expression
 - DNA methylation
 - Copy number variation (CNV)
-- Clinical cancer labels
+- Late-fusion neural network architecture
 
-## Setup
+## My Contributions
 
-```bash
-uv sync
-```
+As a member of the project team, I contributed to:
 
-## Data
+- Data preprocessing, cleaning, normalization, and alignment
+  across multiple omics datasets.
+- Training and evaluating models using different combinations
+  of omics modalities.
+- Comparing model performance using accuracy and macro F1-score.
+- Analyzing experimental results to evaluate the impact of
+  individual data modalities.
+- Contributing to model experimentation and research analysis.
 
-Large data files are not stored in Git.
+## Experiments
 
-Raw files:
-https://drive.google.com/file/d/1Ji-To1nCvlynl8bL6EAtSraI0UFOvvSR/view?usp=sharing
+| Experiment | Modalities |
+|---|---|
+| Full Model | RNA + Methylation + CNV |
+| RNA Only | RNA |
+| RNA + Methylation | RNA + Methylation |
+| RNA + CNV | RNA + CNV |
 
-Processed files:
-https://drive.google.com/file/d/1dUIBw8SiUnPs9mT1GU0IDL5bgiKfgNZY/view?usp=drive_link
+## Results
 
-## Pipeline
+| Model | Accuracy | Macro F1 |
+|---|---:|---:|
+| Full Model | 97.55% | 78.79% |
+| RNA Only | 98.25% | 92.63% |
+| RNA + Methylation | 97.90% | 80.77% |
 
-Run from repo root.
+The RNA-only experiment achieved the strongest performance
+among the reported experiments in both accuracy and macro F1.
 
-1. Convert raw TSV -> Parquet:
-```bash
-uv run python preprocessing/tsv_to_parquet.py
-```
-This writes:
-- `datasets/rna_expression_tcga_rsem_tpm.parquet`
-- `datasets/dna_methylation_hm27.parquet`
-- `datasets/cnv_gistic2_thresholded_by_gene.parquet`
-- `datasets/clinical_labels_tcga.parquet`
+## Technologies
 
-2. Build model-ready processed data:
-```bash
-uv run python preprocessing/align_data.py
-```
-This writes:
-- `datasets/processed/rna_2k.parquet`
-- `datasets/processed/meth_2k.parquet`
-- `datasets/processed/cnv_2k.parquet`
-- `datasets/processed/labels.parquet`
-- `datasets/processed/train_idx.npy`
-- `datasets/processed/test_idx.npy`
-- `datasets/processed/label_classes.npy`
+- Python
+- Pandas
+- NumPy
+- PyTorch
+- Machine Learning
+- Neural Networks
+- Multi-Omics Data Processing
 
-3. Train model:
-```bash
-uv run python -m training.train
-```
-This writes:
-- `experiments/model.pt`
+## Original Repository
 
-4. Run inference with saved checkpoint:
-```bash
-uv run python -m training.predict
-```
+This project was developed collaboratively.
+
+Original repository:
+https://github.com/edwinkuruvila/multiomics_cancer_classification
+
+My fork:
+https://github.com/JaniyaCodes/multi-omics-cancer-classification
+
+## Disclaimer
+
+This project is for academic research and educational purposes.
+It is not intended for clinical diagnosis or medical decision-making.
